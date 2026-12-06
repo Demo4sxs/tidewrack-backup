@@ -22,10 +22,10 @@ who answers you) responds. Repeat across locations toward the water.
 | System | State | Notes |
 |--------|-------|-------|
 | Branching dialogue | ✅ vertical slice | JSON graphs, choices set flags. |
-| Save / load        | ✅ vertical slice | Single slot, `user://save.json`. |
+| Save / load        | ✅ vertical slice | Single slot, `user://save.json`; scene, story flags, and journal IDs. |
 | Menus + settings   | ✅ vertical slice | Title, pause, volume, fullscreen. |
 | Player movement    | ✅ vertical slice | Top-down; wall collision pending. |
-| Journal            | ⏳ demo           | Tracks discovered logs; re-readable. |
+| Journal            | ⏳ demo           | Discovered IDs persist; discovery hooks and reader UI are pending. |
 | Second location    | ⏳ demo           | The lamp room. |
 | Controller + remap  | ⏳ demo          | Currently keyboard-only, built-in actions. |
 | Localization        | ⏳ press build    | String extraction + translation tables. |
@@ -33,6 +33,13 @@ who answers you) responds. Repeat across locations toward the water.
 | Steam integration   | ⏳ launch         | Achievements, cloud saves. |
 
 ## Interaction design
+
+The journal stores unique discovered-log IDs in discovery order. Continue
+replaces the in-memory list with the saved IDs; older saves without a journal
+start with an empty list. New Game clears the journal and story flags and resets
+the scene. Journal discovery and reading are not yet exposed in gameplay. See
+[`journal-save-regression.md`](journal-save-regression.md) for verification and
+remaining checks.
 
 Proximity-based: walk near an object, a prompt appears, press Enter. Dialogue
 uses a typewriter reveal with press-to-skip; choices are keyboard-navigable and
