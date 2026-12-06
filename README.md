@@ -93,6 +93,11 @@ python3 tests/validate_dialogue.py
 
 # In-engine checks (requires Godot on PATH)
 godot --headless --path . --check-only   # parse all scripts
+
+# Save/journal integration checks (isolated from your real saves)
+test_data_dir=$(mktemp -d)
+XDG_DATA_HOME="$test_data_dir" godot --headless --path . --script res://tests/test_save_journal.gd
+rm -rf "$test_data_dir"
 ```
 
 > The GDScript in this build was authored without a local Godot install, so it
